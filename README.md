@@ -6,13 +6,13 @@ Get ranked Khmer spellings from Khmer written in Latin letters. Use the suggesti
 
 ## Install 0.1.5
 
-Use Python 3.10+ in a virtual environment. Install the tagged source with Git and pip.
+Use Python 3.10+ in a virtual environment. Install [Samdei Translit from PyPI](https://pypi.org/project/samdei-translit/0.1.5/).
 
 ```sh
-python -m pip install "samdei-translit @ git+https://github.com/Samdei-Labs/samdei-translit.git@v0.1.5"
+python -m pip install samdei-translit==0.1.5
 ```
 
-This version is available from GitHub. It has not been published on PyPI. pip installs NumPy, ONNX Runtime, regex and KhmerCut. The Mini model, vocabulary, word language model and dictionary are included. Conversion works offline with no separate Samdei Type installation or model download.
+pip installs NumPy, ONNX Runtime, regex and KhmerCut. The Mini model, vocabulary, word language model and dictionary are included. Conversion works offline with no separate Samdei Type installation or model download.
 
 Tested on Apple Silicon macOS with CPython 3.13 and 3.14. The Python version requirement describes the source syntax. Other platforms and Python versions depend on compatible native packages and remain untested.
 
