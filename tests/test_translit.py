@@ -24,7 +24,7 @@ class TestPublicAPI(unittest.TestCase):
         self.engine = st.Transliterator()
 
     def test_metadata(self):
-        self.assertEqual(st.__version__, "0.1.5")
+        self.assertEqual(st.__version__, "0.1.6")
         self.assertEqual(importlib.metadata.version("samdei-translit"), st.__version__)
         requirements = importlib.metadata.requires("samdei-translit")
         self.assertFalse(any(s.startswith(("samdei-type", "torch")) for s in requirements))

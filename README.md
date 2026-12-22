@@ -2,19 +2,46 @@
 
 Developed by [Samdei Labs](https://samdei-labs.github.io/).
 
-Get ranked Khmer spellings from Khmer written in Latin letters. Use the suggestions in a Python application, check the evidence for each spelling, or add a personal dictionary. For example, `bat` can be written as បាត់, បាទ or បាត.
+Get ranked Khmer spellings from Khmer written in Latin letters. Use the suggestions from the command line or a Python application, check the evidence for each spelling, or add a personal dictionary. For example, `bat` can be written as បាត់, បាទ or បាត.
 
-## Install 0.1.5
+## Install 0.1.6
 
-Use Python 3.10+ in a virtual environment. Install [Samdei Translit from PyPI](https://pypi.org/project/samdei-translit/0.1.5/).
+Use Python 3.10+ in a virtual environment. Install [Samdei Translit from PyPI](https://pypi.org/project/samdei-translit/).
 
 ```sh
-python -m pip install samdei-translit==0.1.5
+python -m pip install samdei-translit==0.1.6
 ```
 
 pip installs NumPy, ONNX Runtime, regex and KhmerCut. The Mini model, vocabulary, word language model and dictionary are included. Conversion works offline with no separate Samdei Type installation or model download.
 
 Tested on Apple Silicon macOS with CPython 3.13 and 3.14. The Python version requirement describes the source syntax. Other platforms and Python versions depend on compatible native packages and remain untested.
+
+## Command line
+
+Both commands use the same candidate generation and ranking as the Python API.
+
+```sh
+samdei-translit "Chan Sophea" --mode name --max-candidates 5
+python -m samdei_translit "Chan Sophea" --mode name --explain
+samdei-translit "orkun 😊" --json
+```
+
+The modes are `auto`, `text`, `name` and `place`. Add `--json` to receive the full Python result schema or `--explain` to include supporting evidence.
+
+Use `-` for UTF-8 input from stdin, one line per request. The command emits one JSON Lines record per input line and continues after invalid lines.
+
+```sh
+printf 'bat\nChan Sophea\n' | samdei-translit - --max-candidates 3
+```
+
+Register a personal spelling and use the same SQLite dictionary later:
+
+```sh
+samdei-translit register "pp" "ភ្នំពេញ" --dictionary words.sqlite
+samdei-translit "pp" --mode place --dictionary words.sqlite --json
+```
+
+Use `--no-model` to disable inference. Exit codes are 0 for success, 1 for an input or processing error, and 2 for incorrect command usage. See the [CLI guide](https://github.com/Samdei-Labs/samdei-translit/blob/v0.1.6/CLI_GUIDE.md) for examples, error records and the full CLI contract.
 
 ## Get suggestions
 
@@ -85,7 +112,7 @@ print(engine.candidates("Dara", mode="name")["candidates"][0]["text"])  # ដា
 ```sh
 python -m pip install build twine
 python -m build
-python -m pip install dist/samdei_translit-0.1.5-py3-none-any.whl
+python -m pip install dist/samdei_translit-0.1.6-py3-none-any.whl
 python -m unittest discover -s tests -v
 python -m twine check --strict dist/*
 ```

@@ -7,7 +7,7 @@ from .normalization import TransliterationInputError
 from .service import Transliterator, UserDictionary
 from .types import DictionaryInput, Mode, Result
 
-__version__ = "0.1.5"
+__version__ = "0.1.6"
 __all__ = ["candidates", "register", "register_many", "Transliterator", "TransliterationInputError", "UserDictionary"]
 _default_engine = None
 _lock = threading.Lock()
