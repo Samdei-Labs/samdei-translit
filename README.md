@@ -1,5 +1,7 @@
 # Samdei Translit
 
+Developed by [Samdei Labs](https://samdei-labs.github.io/).
+
 Get ranked Khmer spellings from Khmer written in Latin letters. Use the suggestions in a Python application, check the evidence for each spelling, or add a personal dictionary. For example, `bat` can be written as បាត់, បាទ or បាត.
 
 ## Install 0.1.5
