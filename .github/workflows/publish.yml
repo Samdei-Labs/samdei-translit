@@ -1,0 +1,41 @@
+name: Publish verified 0.1.5 distributions to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pypi-0.1.5
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Samdei-Labs/samdei-translit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Verify first release and download the two approved artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl -sS -o /dev/null -w '%{http_code}' https://pypi.org/pypi/samdei-translit/json)
+          if [[ "$status" != 404 ]]; then
+            echo "Expected a new project. Stop and check PyPI."
+            exit 1
+          fi
+          mkdir dist
+          cd dist
+          base=https://github.com/Samdei-Labs/samdei-translit/releases/download/v0.1.5
+          for file in samdei_translit-0.1.5-py3-none-any.whl samdei_translit-0.1.5.tar.gz; do
+            curl --fail --silent --show-error --location --proto '=https' "$base/$file" -o "$file"
+          done
+          sha256sum -c - <<'SHA256'
+          d1153315ea072f4669fde166b10929e1805a59088a1b8435298b869865fdde51  samdei_translit-0.1.5-py3-none-any.whl
+          b806c284a1265ae4690dca4e6206586c292b1dc498484228367f7f7d2426a05d  samdei_translit-0.1.5.tar.gz
+          SHA256
+      - name: Publish via PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
