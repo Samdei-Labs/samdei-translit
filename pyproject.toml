@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "samdei-translit"
+version = "0.1.5"
+description = "Offline ranked Khmer transliteration with bundled Samdei Type Mini v4.0"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "LICENSE-SIL.txt"]
+dependencies = ["numpy>=1.24", "onnxruntime>=1.18", "regex", "khmercut==0.2.0"]
+keywords = ["khmer", "transliteration", "onnx", "samdei"]
+
+[project.urls]
+Source = "https://github.com/Samdei-Labs/samdei-translit"
+Issues = "https://github.com/Samdei-Labs/samdei-translit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+samdei_translit = ["data/*.json", "py.typed"]
+"samdei_translit._mini" = ["assets/NOTICE", "assets/LICENSE", "assets/rerank.json", "assets/onnx/*.json", "assets/onnx/*.onnx", "assets/lm/*.json.gz"]

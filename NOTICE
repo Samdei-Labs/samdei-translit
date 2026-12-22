@@ -1,0 +1,49 @@
+Samdei Translit 0.1.5
+
+This distribution contains selected components of Samdei Type 1.0.2
+(https://pypi.org/project/samdei-type/1.0.2/), Apache-2.0.
+Upstream wheel SHA-256
+a078c13e0ba74802b3b0042a7f2b647e5e87298404eaf8fc968cba413998c4da
+
+Files are relocated under samdei_translit/_mini. vocab.py, khnormal.py
+and utn61.py are unchanged. See LICENSE-SIL.txt for the MIT license.
+onnx_infer.py disables telemetry. decoder.py adapts lm.py, rerank.py
+and pipeline.py for local ONNX Mini only. model_provider.py includes
+evaluation.py chunking and normalization.py adapts text.py comma handling.
+
+The Samdei Translit code, tests and curated dictionary are released under
+Apache-2.0, except for the MIT-licensed SIL component noted below.
+The dictionary in data/dictionary.json is a selection of spellings generated
+locally with the bundled Mini v4.0 decoder for a new list of everyday words,
+phrases, personal name examples and places. It contains no user dictionary
+or contact records. It is not an independent language model.
+
+The implementation in utn61.py originates in Samdei Type (Apache-2.0).
+It references M. Hosken, Khmer Encoding Structure, Unicode Technical Note #61,
+https://www.unicode.org/notes/tn61/ and uses the normalization routines from
+SIL Global's khnormal.py. Retain LICENSE-SIL.txt with this distribution.
+
+Model files under _mini/assets are separately attributed in assets/NOTICE
+and licensed under assets/LICENSE (Apache-2.0). They are from
+https://huggingface.co/samdei/samdei-type-mini/tree/26b97d4d30f8490926726cf1b70e821245a2655e
+
+The following unmodified NOTICE describes the upstream Samdei Type
+software repository only. Its final paragraph refers to that repository.
+Samdei Translit DOES bundle Mini's separately licensed files as noted above.
+
+--- Begin original Samdei Type 1.0.2 NOTICE ---
+
+Samdei Type
+Copyright 2026 The Samdei Type Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes src/samdei_type/khnormal.py, vendored from
+https://github.com/sillsdev/khmer-character-specification (python/scripts/khnormal),
+Copyright (c) 2021-2024, SIL Global, licensed under the MIT License
+(https://opensource.org/licenses/MIT), unmodified except for the removal of its command line.
+
+The model weights, language models and data are not part of this repository. They are published
+on the Hugging Face Hub under their own licenses (see each model or dataset card).
+
+--- End original Samdei Type 1.0.2 NOTICE ---

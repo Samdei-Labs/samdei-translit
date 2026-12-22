@@ -1,0 +1,2 @@
+include LICENSE LICENSE-SIL.txt NOTICE README.md
+recursive-include tests *.py
